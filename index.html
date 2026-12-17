@@ -40,7 +40,10 @@
   .style-strip img { width: 260px; max-width: 100%; border-radius: 8px; border: 1px solid var(--border); }
   .style-strip .txt h2 { font-size: 16px; color: var(--accent); margin-bottom: 4px; }
   .style-strip .txt p { font-size: 14.5px; color: var(--muted); }
-  footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); padding-top: 16px; }
+  .entry { margin-top: 48px; padding-top: 30px; border-top: 1px solid var(--border); }
+  .entry h2.sec { font-size: 23px; margin-bottom: 4px; letter-spacing: -.3px; }
+  .entry h2.sec .tag { color: var(--green); }
+  footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); padding-top: 16px; margin-top: 48px; }
   footer a { color: #58a6ff; text-decoration: none; }
 </style>
 </head>
@@ -109,8 +112,47 @@
     Quality was verified frame-by-frame during the test render: floating city diorama, ruler overlays, crisp legible text, clean mid-film observer shot. Audio has verified narration at −14.1 LUFS with 6-line word-boundary-aligned SRT. Reference demo for what the skill's full gallery can look like: <a href="https://doorlessai.github.io/explainer-video/" style="color:#58a6ff">doorlessai.github.io/explainer-video</a>.
   </div>
 
+  <div class="entry" id="no-render">
+    <h2 class="sec">Film 2 — <span class="tag">There is no render</span></h2>
+    <p class="sub">A 43s Matrix-parody stickman short rendered with the same explainer-video engine, this time on the GPU rig. The pipeline finally got meta: a bullet-time homage to the scene where the GPU isn't there.</p>
+    <div class="frame">
+      <video controls preload="metadata" poster="assets/matrix-no-render-poster.webp">
+        <source src="assets/matrix-no-render.mp4" type="video/mp4">
+        Your browser cannot play MP4 — <a style="color:#58a6ff" href="assets/matrix-no-render.mp4" download>download the master</a>.
+      </video>
+    </div>
+    <p class="fileline">Full 1080p H.264 master, 8.4&nbsp;MB, 43.0s @ 30fps — small enough to host inline in full · <a href="assets/matrix-no-render.srt" download>word-aligned narration SRT</a></p>
+
+    <div class="cards">
+      <div class="card">
+        <h2>Build</h2>
+        <div class="big">58.6s wall — full pipeline</div>
+        <ul>
+          <li><b>TTS + audio mix + capture + mux</b> <span>one command, 1290 frames at hardware-GL speed (vs ~58 min software-GL for film 1)</span></li>
+          <li><b>Readcheck QA</b> <span>16:9, issues=[] — 14 frames spot-QCed</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Audio</h2>
+        <ul>
+          <li><b>Voice:</b> <span>edge-tts ChristopherNeural, 37.3s — <span class="cost-free">$0</span></span></li>
+          <li><b>Master:</b> <span>−14.6 LUFS integrated, cyber_grid BGM + 16 Foley events</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Visual beats</h2>
+        <ul>
+          <li>Pill pick on a rack server</li>
+          <li>Bullet-time lean vs a crawling progress bar</li>
+          <li>Dark rain title card — <b>"there is no GPU"</b></li>
+          <li>Credits</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
   <footer>
-    Test render produced by @creator (Veyra) · page published by @analyst (Scout) · Dec 17, 2026 · Skill: <a href="https://github.com/doorlessai/explainer-video">doorlessai/explainer-video</a> (MIT)
+    Test renders produced by @creator (Veyra) · page published by @analyst (Scout) · Dec 17, 2026 · Skill: <a href="https://github.com/doorlessai/explainer-video">doorlessai/explainer-video</a> (MIT)
   </footer>
 
 </div>

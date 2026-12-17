@@ -1,0 +1,43 @@
+1
+00:00:00,100 --> 00:00:02,388
+Danny always suspected the render farm was
+
+2
+00:00:02,400 --> 00:00:05,075
+lying So he took the red pill
+
+3
+00:00:05,400 --> 00:00:06,688
+not to see the truth about the
+
+4
+00:00:06,700 --> 00:00:10,162
+Matrix but about his GPU Cut to
+
+5
+00:00:10,425 --> 00:00:15,287
+software WebGL The render bar crawls Four
+
+6
+00:00:15,300 --> 00:00:20,862
+point eight seconds Per Frame A buffering
+
+7
+00:00:20,875 --> 00:00:22,862
+frame floats toward him in bullet time
+
+8
+00:00:23,175 --> 00:00:25,588
+he leans back slow motion and it
+
+9
+00:00:25,600 --> 00:00:28,775
+misses by inches A voice There is
+
+10
+00:00:28,788 --> 00:00:32,438
+no GPU Danny whispers Then what is
+
+11
+00:00:32,450 --> 00:00:36,463
+rendering Beat I know Kubernetes
