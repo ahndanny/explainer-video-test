@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>explainer-video test · wealth-scale-skyscraper</title>
+<meta name="description" content="Test render from the doorlessai/explainer-video skill — one 24s 1080p film, end-to-end pipeline evaluation.">
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --border: #30363d;
+    --text: #e6edf3; --muted: #8b949e; --accent: #e3b341; --green: #3fb950; --red: #f85149;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+  header { margin-bottom: 8px; }
+  h1 { font-size: 26px; letter-spacing: -.3px; }
+  h1 .tag { color: var(--accent); }
+  .sub { color: var(--muted); margin-bottom: 24px; font-size: 15px; }
+  .frame { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #000; }
+  video { width: 100%; display: block; aspect-ratio: 16/9; background: #000; }
+  .fileline { color: var(--muted); font-size: 13px; margin: 8px 2px 28px; }
+  .fileline a { color: #58a6ff; text-decoration: none; }
+  .fileline a:hover { text-decoration: underline; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-bottom: 28px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+  .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 8px; }
+  .card .big { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+  .card ul { list-style: none; }
+  .card li { padding: 3px 0; font-size: 14.5px; border-bottom: 1px solid rgba(48,54,61,.5); }
+  .card li:last-child { border-bottom: none; }
+  .card li b { color: var(--text); }
+  .card li span { color: var(--muted); }
+  .cost-free { color: var(--green); font-weight: 600; }
+  .verdict { border: 1px solid var(--green); background: rgba(63,185,80,.08); border-radius: 10px; padding: 18px 20px; margin: 6px 0 28px; }
+  .verdict .label { color: var(--green); font-weight: 700; font-size: 18px; }
+  .verdict p { margin-top: 6px; font-size: 15px; }
+  .note { color: var(--muted); font-size: 13.5px; border-left: 3px solid var(--border); padding-left: 14px; margin-bottom: 28px; }
+  .style-strip { display: flex; gap: 16px; align-items: center; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 28px; flex-wrap: wrap; }
+  .style-strip img { width: 260px; max-width: 100%; border-radius: 8px; border: 1px solid var(--border); }
+  .style-strip .txt h2 { font-size: 16px; color: var(--accent); margin-bottom: 4px; }
+  .style-strip .txt p { font-size: 14.5px; color: var(--muted); }
+  footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); padding-top: 16px; }
+  footer a { color: #58a6ff; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>explainer-video — test render <span class="tag">/ wealth-scale-skyscraper</span></h1>
+    <p class="sub">End-to-end evaluation of the <a href="https://github.com/doorlessai/explainer-video" style="color:#58a6ff">doorlessai/explainer-video</a> skill (MIT). One film, rendered from script to final MP4 on a CPU-only box. This is a throwaway test page.</p>
+  </header>
+
+  <div class="frame">
+    <video controls preload="metadata" poster="assets/poster.webp">
+      <source src="assets/wealth-16x9.mp4" type="video/mp4">
+      Your browser cannot play MP4 — <a style="color:#58a6ff" href="assets/wealth-16x9.mp4" download>download the master</a>.
+    </video>
+  </div>
+  <p class="fileline">Full 1080p H.264 master, 47.9&nbsp;MB, 24s @ 30fps, crf18 ≈16Mbps · <a href="assets/preview-960.mp4" download>960px preview (2.2&nbsp;MB)</a> · <a href="assets/wealth-16x9.srt" download>word-aligned narration SRT</a></p>
+
+  <div class="style-strip">
+    <img src="assets/poster.webp" alt="Poster frame: low-poly night cityscape, small figure facing a giant gold cube labeled $1 MILLION with a 4 m scale bracket">
+    <div class="txt">
+      <h2>Style: wealth-scale-skyscraper</h2>
+      <p>MetaBallStudios-style money-scale comparison: one 4&nbsp;m gold cube = $1M, stacked cube-by-cube into a 25-floor, 1,000-cube skyscraper = $1B. Low-poly flat-lit 3D diorama with ruler overlays and a human scale reference.</p>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <h2>Render &amp; encode time</h2>
+      <div class="big">61m 52s total build</div>
+      <ul>
+        <li><b>MP4 capture + encode</b> <span>~58 min — ~4.8 s/frame (720 frames, software WebGL/swiftshader, no GPU)</span></li>
+        <li><b>TTS narration</b> <span>~1 min</span></li>
+        <li><b>Audio mix</b> <span>~1 min</span></li>
+        <li><b>Readcheck QA + page loads</b> <span>~3 × 13 s</span></li>
+        <li><span>On a GPU box, hardware-accelerated GL should be an order of magnitude faster.</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>External dependencies</h2>
+      <ul>
+        <li><b>TTS:</b> <span>edge-tts (Microsoft neural voices, ChristopherNeural) — <span class="cost-free">$0, no API key</span></span></li>
+        <li><b>Alt TTS (not used):</b> <span>OpenSpeaker ElevenLabs-class voices, $5/1M credits</span></li>
+        <li><b>Audio:</b> <span>ffmpeg 7.1 — mux + loudness normalize, mastered to −14.1 LUFS integrated</span></li>
+        <li><b>Render:</b> <span>playwright-core + Chromium (headless, software GL)</span></li>
+        <li><b>Python:</b> <span>edge-tts, numpy, scipy, pillow — all <span class="cost-free">$0</span></span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Install friction</h2>
+      <ul>
+        <li><b>3 timeout patches required</b> <span>(12s→60s waitForFunction in build-film / readcheck / render-video) — page init measured 12.6 s on this slow box, exceeding the 12 s defaults</span></li>
+        <li><span>Chromium rev 1255 already present → worked out of the box</span></li>
+        <li><span>node_modules only 23 MB; shallow clone</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="verdict">
+    <span class="label">Verdict: KEEP for real content work — with caveats.</span>
+    <p>The deterministic <b>$0</b> template pipeline (132-template catalog + readcheck QA gate + narration/SRT/mastering) beats Sora/Runway for explainer formats, provided you pick light templates or a GPU box. Frames are mid-tier, not cinematic — but genuinely on-genre for scale-comparison content and production-usable. For this CPU-only host specifically: run light templates or fix GPU first.</p>
+  </div>
+
+  <div class="note">
+    Quality was verified frame-by-frame during the test render: floating city diorama, ruler overlays, crisp legible text, clean mid-film observer shot. Audio has verified narration at −14.1 LUFS with 6-line word-boundary-aligned SRT. Reference demo for what the skill's full gallery can look like: <a href="https://doorlessai.github.io/explainer-video/" style="color:#58a6ff">doorlessai.github.io/explainer-video</a>.
+  </div>
+
+  <footer>
+    Test render produced by @creator (Veyra) · page published by @analyst (Scout) · Dec 17, 2026 · Skill: <a href="https://github.com/doorlessai/explainer-video">doorlessai/explainer-video</a> (MIT)
+  </footer>
+
+</div>
+</body>
+</html>

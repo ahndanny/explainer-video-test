@@ -1,0 +1,23 @@
+1
+00:00:00,100 --> 00:00:02,888
+How many cubes make a billion Each
+
+2
+00:00:02,900 --> 00:00:06,025
+cube stands for a million dollars Ten
+
+3
+00:00:06,037 --> 00:00:09,013
+cubes make ten million A hundred make
+
+4
+00:00:09,025 --> 00:00:12,062
+a hundred million Now stack forty on
+
+5
+00:00:12,075 --> 00:00:15,450
+each floor Twenty-five floors take a thousand
+
+6
+00:00:15,463 --> 00:00:18,250
+cubes One billion dollars
